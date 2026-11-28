@@ -14,6 +14,7 @@ async function sendTelegramReport(report){
  const status=$("telegramStatus"); if(!status)return;
  status.textContent="در حال ارسال کارنامه به تلگرام…";
  try{
+  console.log("REPORT:", report);
   const response=await fetch("/api/result",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(report)});
   const data=await response.json(); if(!response.ok)throw new Error(data.error||"ارسال ناموفق");
   status.textContent="✓ کارنامه با موفقیت به تلگرام ارسال شد."; status.classList.add("sent");

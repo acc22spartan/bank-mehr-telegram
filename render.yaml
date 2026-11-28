@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: bankmehr-exam
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: 9104626697:AAHi6EtmvDssJ0yCc66PhoTjsmLPBcfGzzc
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        value: "6580157431"

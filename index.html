@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090f20">
+  <title>آزمون‌یار | شبیه‌ساز آزمون بانک مهر</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar"><a class="brand" href="#" aria-label="آزمون‌یار"><span class="brand-mark">آ</span><span>آزمون‌یار<small>شبیه‌ساز آزمون بانک مهر</small></span></a><div class="top-meta"><span class="live-dot"></span> محیط تمرین هوشمند</div></header>
+  <main class="shell">
+    <section id="intro" class="hero glass">
+      <div class="hero-copy"><span class="eyebrow">BANK MEHR · EXAM SIMULATOR</span><h1>آماده‌ای <em>دانسته‌هات</em> رو بسنجی؟</h1><p>یک تجربه آزمون حرفه‌ای با ۵۰ سؤال چهارگزینه‌ای، ترتیب تصادفی و کارنامه تحلیلی در پایان.</p>
+        <div class="feature-row"><span>✦ ترتیب تصادفی سؤالات</span><span>✦ جابه‌جایی گزینه‌ها</span><span>✦ بررسی پاسخ‌ها</span></div>
+        <div class="start-controls"><label for="count">تعداد سؤال آزمون</label><select id="count"><option value="50">۵۰ سؤال · آزمون کامل</option><option value="40">۴۰ سؤال</option><option value="30">۳۰ سؤال</option><option value="20">۲۰ سؤال</option><option value="10">۱۰ سؤال</option></select><button id="startBtn" class="primary-btn">شروع آزمون <span>←</span></button></div>
+      </div>
+      <div class="hero-visual"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="core"><div class="core-inner"><span>50</span><small>سؤال بانک مهر</small></div></div><div class="float-card card-top">✦ <span>آزمون تصادفی</span></div><div class="float-card card-bottom"><b>4</b><span>گزینه برای هر سؤال</span></div></div>
+      <div class="hero-foot"><span>طراحی‌شده برای تمرین و مرور</span><span>نسخه آفلاین · بدون نیاز به ثبت‌نام</span></div>
+    </section>
+    <section id="exam" class="exam-layout hidden">
+      <aside class="side-panel glass">
+        <div class="side-title"><span class="mini-icon">◈</span><div><b>پنل آزمون</b><small>وضعیت پاسخ‌گویی</small></div></div>
+        <div class="timer-box"><small>زمان سپری‌شده</small><strong id="timer">۰۰:۰۰</strong></div>
+        <div class="progress-label"><span>پیشرفت آزمون</span><b id="progressText">۰ از ۵۰</b></div><div class="progress-track"><div id="progressBar"></div></div>
+        <div class="legend"><span><i class="legend-current"></i> سؤال فعلی</span><span><i class="legend-done"></i> پاسخ داده‌شده</span><span><i class="legend-empty"></i> بدون پاسخ</span></div>
+        <div class="question-grid" id="questionGrid"></div>
+        <button id="finishSide" class="finish-outline">پایان آزمون و مشاهده نتیجه</button>
+      </aside>
+      <section class="question-panel glass">
+        <div class="question-top"><span class="question-tag">آزمون تخصصی بانک مهر</span><span id="questionNumber">سؤال ۱ از ۵۰</span></div>
+        <div class="question-progress"><div id="questionProgress"></div></div>
+        <div class="question-content"><span class="q-label">پرسش</span><h2 id="questionText"></h2><p class="hint">یکی از گزینه‌های زیر را انتخاب کنید.</p><div id="options" class="options"></div></div>
+        <div class="question-actions"><button id="prevBtn" class="secondary-btn">→ سؤال قبلی</button><span id="answeredCount">۰ پاسخ ثبت‌شده</span><button id="nextBtn" class="primary-btn">سؤال بعدی ←</button></div>
+      </section>
+    </section>
+    <section id="result" class="result glass hidden">
+      <div class="result-head"><span class="eyebrow">EXAM COMPLETED</span><h1>کارنامه آزمون</h1><p>پاسخ‌های شما با کلید پاسخ صفحه ۱۰ فایل PDF بررسی شده‌اند.</p></div>
+      <div class="score-layout"><div class="score-ring" id="scoreRing"><div><strong id="scorePercent">۰٪</strong><small>درصد پاسخ صحیح</small></div></div><div class="score-stats"><div><b id="correctCount">۰</b><span>پاسخ صحیح</span></div><div><b id="wrongCount">۰</b><span>پاسخ غلط</span></div><div><b id="blankCount">۰</b><span>بدون پاسخ</span></div></div></div>
+      <p id="telegramStatus" class="telegram-status">گزارش نتیجه پس از پایان آزمون به تلگرام ارسال می‌شود.</p><div class="result-actions"><button id="retryBtn" class="primary-btn">آزمون مجدد</button><button id="homeBtn" class="secondary-btn">بازگشت به صفحه اصلی</button></div>
+      <div class="review-head"><div><h2>بررسی پاسخ‌ها</h2><p>سبز: پاسخ صحیح · قرمز: پاسخ اشتباه یا سؤال بی‌پاسخ</p></div><span id="reviewSummary"></span></div>
+      <div id="reviewList" class="review-list"></div>
+    </section>
+    <footer>آزمون‌یار <span>·</span> محتوای سؤالات برگرفته از فایل ارسالی شما</footer>
+  </main>
+  <div id="confirmModal" class="modal hidden"><div class="modal-card glass"><div class="modal-icon">?</div><h3>آزمون را به پایان می‌رسانید؟</h3><p id="confirmText">پس از پایان، امکان تغییر پاسخ‌ها وجود ندارد.</p><div class="modal-actions"><button id="cancelFinish" class="secondary-btn">ادامه آزمون</button><button id="confirmFinish" class="primary-btn">بله، پایان آزمون</button></div></div></div>
+  <script src="questions.js"></script><script src="app.js"></script>
+</body></html>

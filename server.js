@@ -14,9 +14,21 @@ app.get('/api/health', (_req, res) => res.json({ ok: true, telegramConfigured: B
 app.post('/api/result', async (req, res) => {
   if (!TOKEN || !CHAT) return res.status(503).json({ error: 'تنظیمات تلگرام روی سرور کامل نشده است.' });
   const r = req.body || {};
-  if (!Number.isInteger(r.total) || r.total < 1 || r.total > 50 || !Array.isArray(r.items) || r.items.length !== r.total) {
-    return res.status(400).json({ error: 'گزارش آزمون معتبر نیست.' });
-  }
+ if (!Number.isInteger(r.total)) {
+  return res.status(400).json({ error: "total نامعتبر است", report: r });
+}
+
+if (!Array.isArray(r.items)) {
+  return res.status(400).json({ error: "items آرایه نیست", report: r });
+}
+
+if (r.items.length !== r.total) {
+  return res.status(400).json({
+    error: "تعداد items با total برابر نیست",
+    total: r.total,
+    items: r.items.length
+  });
+}
   const elapsed = Math.max(0, Math.floor(Number(r.elapsed) || 0));
   const summary = [
     '🎓 <b>کارنامه آزمون بانک مهر</b>', '',

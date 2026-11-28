@@ -9,5 +9,5 @@ services:
     envVars:
       - key: TELEGRAM_BOT_TOKEN
         sync: false
-      - key: TELEGRAM_CHAT_ID
-        value: "6580157431"
+      - - key: TELEGRAM_CHAT_ID
+  sync: false
